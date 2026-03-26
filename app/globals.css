@@ -1,26 +1,135 @@
 @import "tailwindcss";
 
+/* 🌍 Root Theme */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0f172a;
+  --foreground: #f8fafc;
+
+  --primary: #3b82f6;
+  --secondary: #9333ea;
+
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.12);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+/* 🌞 Light Mode */
+@media (prefers-color-scheme: light) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #f8fafc;
+    --foreground: #0f172a;
   }
 }
 
+/* 🔥 Base Styles */
 body {
-  background: var(--background);
+  background: linear-gradient(135deg, #0f172a, #1e293b);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  scroll-behavior: smooth;
+}
+
+/* ✨ Smooth transitions */
+* {
+  transition: all 0.2s ease-in-out;
+}
+
+/* 🧊 Glassmorphism Card */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 18px;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* 🌈 Gradient Text */
+.gradient-text {
+  background: linear-gradient(90deg, #3b82f6, #9333ea, #06b6d4);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientMove 3s linear infinite;
+}
+
+/* 🎬 Gradient Animation */
+@keyframes gradientMove {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* 🔥 Premium Button */
+.btn-primary {
+  background: linear-gradient(90deg, #3b82f6, #9333ea);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+  opacity: 0.95;
+}
+
+/* 📦 Section spacing */
+.section {
+  padding: 80px 20px;
+}
+
+/* 📊 Card hover effect */
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* 🖱️ Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#3b82f6, #9333ea);
+  border-radius: 10px;
+}
+
+/* 🔗 Link hover */
+a {
+  transition: 0.2s;
+}
+
+a:hover {
+  color: #3b82f6;
+}
+
+/* 📱 Input Styling */
+input[type="file"] {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.1);
+  width: 100%;
+}
+
+/* 📦 Result Box Animation */
+.glass {
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
